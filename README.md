@@ -97,7 +97,7 @@ Esta versión forma parte de una evolución en tres etapas:
 
 ## Estado del proyecto
 
-Proyecto funcional de práctica, conservado como tercera versión evolutiva del sistema.
+Proyecto de práctica en desarrollo, conservado como tercera versión evolutiva del sistema. La ejecución integral y la finalización de la interfaz de consola están pendientes.
 
 ## Autor
 
@@ -117,4 +117,4 @@ flowchart TD
 
 La configuración documentada utiliza `ddl-auto=none`, por lo que se requiere un esquema de base de datos compatible antes de ejecutar. Utilizar una base local de prueba y credenciales propias; no publicar contraseñas ni datos reales.
 
-La ubicación exacta del archivo Maven, las versiones requeridas, la creación del esquema y los comandos de ejecución deben verificarse antes de afirmar que el proyecto puede reproducirse desde un clon limpio. La descripción funcional y el diagrama se basan en la documentación existente; no representan una ejecución ni una auditoría completa del código.
+El proyecto Maven está en `demo/` y declara Java 21 y Spring Boot 4.0.5. Configurar las variables de entorno `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` con una base MySQL local de prueba. Desde `demo/`, ejecutar `mvn spring-boot:run` con Maven instalado. El esquema de base de datos y el arranque desde un clon limpio aún requieren verificación. La descripción funcional y el diagrama se basan en la documentación existente; no representan una ejecución ni una auditoría completa del código.
