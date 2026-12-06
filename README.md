@@ -1,4 +1,8 @@
-# Sistema de Préstamos - Java + Spring Boot
+# Loan Management System | Java & Spring Boot
+
+> **English overview:** A learning project focused on object-oriented domain modeling, loan management business rules and relational persistence with Spring Data JPA and MySQL. This is the third iteration of a system previously implemented in memory and with JDBC. The current documentation describes a non-web Spring Boot application, not a REST API.
+
+[Version 1 — In-memory domain model](https://github.com/benjamanonni/sistema-prestamo-base) · [Version 2 — MySQL and JDBC](https://github.com/benjamanonni/sistema-prestamo-mysql)
 
 Tercera versión de un sistema de gestión de préstamos desarrollada en Java con Spring Boot, enfocada en mejorar la arquitectura del proyecto, el modelado del dominio y la persistencia mediante JPA/Hibernate.
 
@@ -99,3 +103,18 @@ Proyecto funcional de práctica, conservado como tercera versión evolutiva del 
 
 Proyecto desarrollado como práctica de aprendizaje en Ingeniería en Sistemas.
 
+## Arquitectura conceptual
+
+```mermaid
+flowchart TD
+    A["Aplicación Spring Boot"] --> B["SERVICIO: reglas de negocio"]
+    B --> C["DOMINIO: entidades y enums"]
+    B --> D["DATOS: repositorios JPA"]
+    D --> E["MySQL"]
+```
+
+## Reproducibilidad y alcance
+
+La configuración documentada utiliza `ddl-auto=none`, por lo que se requiere un esquema de base de datos compatible antes de ejecutar. Utilizar una base local de prueba y credenciales propias; no publicar contraseñas ni datos reales.
+
+La ubicación exacta del archivo Maven, las versiones requeridas, la creación del esquema y los comandos de ejecución deben verificarse antes de afirmar que el proyecto puede reproducirse desde un clon limpio. La descripción funcional y el diagrama se basan en la documentación existente; no representan una ejecución ni una auditoría completa del código.
