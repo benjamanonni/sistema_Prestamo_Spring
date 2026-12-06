@@ -122,4 +122,8 @@ El proyecto Maven está en `demo/` y declara Java 21 y Spring Boot 4.0.5. Config
 
 ## Mantenimiento técnico
 
-Se incorporaron transacciones para registrar y devolver préstamos, validación de vencimiento futuro, comparación de usuarios por legajo, y correcciones de mapeo JPA. El arranque ya no ejecuta una búsqueda fija de un recurso que podría no existir. Estas mejoras fueron implementadas con asistencia de IA y revisadas estáticamente; aún falta ejecutar las pruebas y validar el esquema MySQL. La aplicación sigue siendo un ejercicio de servicios de dominio: no tiene menú interactivo completo ni API REST.
+Se incorporaron transacciones para registrar y devolver préstamos, validación de vencimiento futuro, comparación de usuarios por legajo, y correcciones de mapeo JPA. El arranque ya no ejecuta una búsqueda fija de un recurso que podría no existir. Estas mejoras fueron implementadas con asistencia de IA y revisadas estáticamente; la compilación y el empaquetado se verificaron en CI; aún falta ejecutar las pruebas de contexto y validar el esquema MySQL. La aplicación sigue siendo un ejercicio de servicios de dominio: no tiene menú interactivo completo ni API REST.
+
+## Verificación automatizada
+
+[GitHub Actions — ejecución exitosa](https://github.com/benjamanonni/sistema_Prestamo_Spring/actions/runs/47595342793): Java 21, `mvn -B -DskipTests package` completado correctamente. No se ejecutaron pruebas de integración ni se levantó MySQL.
