@@ -13,8 +13,8 @@ public interface IPrestamoDatos extends JpaRepository<Prestamo,Integer> {
     @Transactional
     @Query("""
         UPDATE Prestamo p
-        SET p.estadoPrestamo = 'VENCIDO'
-        WHERE p.estadoPrestamo = 'ACTIVO'
+        SET p.estadoPrestamo = SISTEMA_PRESTAMO.demo.DOMINIO.ENUM.EstadoPrestamo.VENCIDO
+        WHERE p.estadoPrestamo = SISTEMA_PRESTAMO.demo.DOMINIO.ENUM.EstadoPrestamo.ACTIVO
         AND p.fechaVencimiento < CURRENT_TIMESTAMP
     """)void pasarPrestamosVencidos();
 

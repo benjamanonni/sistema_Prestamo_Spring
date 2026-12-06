@@ -13,7 +13,6 @@ import java.time.LocalDateTime;
 @Table(name = "Sanciones")
 public class Sancion {
     @Column(name = "S_Id")
-    @NotNull
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Integer sancionId;
@@ -37,7 +36,7 @@ public class Sancion {
     private LocalDateTime fechaInicioBloqueo;
 
     @NotNull
-    @Column(name = " S_Fecha_Fin_Bloqueo")
+    @Column(name = "S_Fecha_Fin_Bloqueo")
     private LocalDateTime fechaFinBloqueo;
 
     //contructor para registrar sancion

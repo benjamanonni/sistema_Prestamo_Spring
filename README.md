@@ -118,3 +118,8 @@ flowchart TD
 La configuración documentada utiliza `ddl-auto=none`, por lo que se requiere un esquema de base de datos compatible antes de ejecutar. Utilizar una base local de prueba y credenciales propias; no publicar contraseñas ni datos reales.
 
 El proyecto Maven está en `demo/` y declara Java 21 y Spring Boot 4.0.5. Configurar las variables de entorno `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` con una base MySQL local de prueba. Desde `demo/`, ejecutar `mvn spring-boot:run` con Maven instalado. El esquema de base de datos y el arranque desde un clon limpio aún requieren verificación. La descripción funcional y el diagrama se basan en la documentación existente; no representan una ejecución ni una auditoría completa del código.
+
+
+## Mantenimiento técnico
+
+Se incorporaron transacciones para registrar y devolver préstamos, validación de vencimiento futuro, comparación de usuarios por legajo, y correcciones de mapeo JPA. El arranque ya no ejecuta una búsqueda fija de un recurso que podría no existir. Estas mejoras fueron implementadas con asistencia de IA y revisadas estáticamente; aún falta ejecutar las pruebas y validar el esquema MySQL. La aplicación sigue siendo un ejercicio de servicios de dominio: no tiene menú interactivo completo ni API REST.

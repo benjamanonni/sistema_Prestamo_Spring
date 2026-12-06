@@ -44,7 +44,7 @@ public class DemoApplication implements CommandLineRunner {
 
 	//1-registrar nuevo usuario
 	public void registrarNuevoUsuario(){
-		usuarioServicio.registrarNuevoUsuario("a3","gusty",TipoUsuario.ALUMNO,"benjaAndres@gmail.com");
+		usuarioServicio.registrarNuevoUsuario("a3","Usuario de ejemplo",TipoUsuario.ALUMNO,"usuario@example.com");
 	}
 	//2-listar Usuarios
 	public void listarUsuarios(){
@@ -247,6 +247,7 @@ public class DemoApplication implements CommandLineRunner {
 	//nuestro metodo que comienza corriendo spring
 	@Override
 	public void run(String... args) throws Exception {
-		listarPrestamosPorRecurso("1");
+		// El arranque no debe depender de un registro de ejemplo preexistente.
+		logger.info("Sistema de préstamos inicializado; operaciones disponibles en los servicios.");
 	}
 }

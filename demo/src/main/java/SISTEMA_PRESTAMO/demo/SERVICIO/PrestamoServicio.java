@@ -60,7 +60,7 @@ public class PrestamoServicio implements IPrestamoServicio {
         int contador = 0;
         for (Prestamo p : prestamos) {
             //sincronizamos usuario con prestamo
-            if (!p.getUsuario().equals(usuario)){
+            if (!p.getUsuario().getLegajo().equals(usuario.getLegajo())){
                 continue;//si es diferente pasamos al siguiente indice del for
             }
             //usamos contador
@@ -123,7 +123,11 @@ public class PrestamoServicio implements IPrestamoServicio {
 
     @Override
     //1.6-registrar nuevo prestamo
+    @Transactional
     public void registrarNuevoPrestamo(String legajoUsuario,String codigoRecurso, LocalDateTime fechaVencimientoPrestamo) {
+        if (fechaVencimientoPrestamo == null || !fechaVencimientoPrestamo.isAfter(LocalDateTime.now())) {
+            throw new IllegalArgumentException("La fecha de vencimiento debe ser futura");
+        }
 
         //actualizamos estados de prestamos
         pasarPrestamosaVencidos();
@@ -177,6 +181,7 @@ public class PrestamoServicio implements IPrestamoServicio {
         return prestamoDatos.findById(id).orElse(null);
     }
     @Override
+    @Transactional
     public void registrarDevolucion(Integer id) {
         if(id==null){
             throw new IllegalArgumentException("el id no puede estar vacio");
@@ -199,8 +204,8 @@ public class PrestamoServicio implements IPrestamoServicio {
         //setiamos los atributos y despues guardamos este objeto de nuevo,usamos uso  de save entonces de paso nos queda
        // el set en la memoria cache
         prestamo.setEstadoPrestamo(EstadoPrestamo.DEVUELTO);
-        prestamo.setFechaDevolucion(LocalDateTime.now());
-        prestamo.getRecurso().setEstadoRecurso(EstadoRecurso.DISPONIBLE);
+        prestamo.setFechaDevolucion(fechaDevolucion);
+        recursoServicio.cambiarEstadoRecurso(prestamo.getRecurso().getCodigo(), EstadoRecurso.DISPONIBLE);
         //guardamos el objeto en mysql
         prestamoDatos.save(prestamo);
 
